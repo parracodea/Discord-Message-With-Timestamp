@@ -101,7 +101,10 @@
 
             // Use the Clipboard API to copy text
             navigator.clipboard.writeText(clipboardText).then(() => {
-                alert('Copied to clipboard!');
+                copyBtn.innerText = 'Copied';
+                setTimeout(() => {
+                    copyBtn.innerText = 'Copy';
+                }, 1000);
             }).catch(err => {
                 console.error('Failed to copy: ', err);
                 alert('Could not copy to clipboard.');
