@@ -75,7 +75,7 @@
         <label><input type="radio" name="duration" value="120" /> 120 seconds</label>
     </fieldset>
 
-    <button id="copyBtn">Copy</button>
+    <button id="copyBtn">Copy to clipboard</button>
 
     <p id="copyError"> </p>
 
@@ -96,7 +96,7 @@
         copyBtn.addEventListener('click', () => {
             const message = messageInput.value;
             if (!message.trim()) {
-                showError('Please enter a message before copying.');
+                showError('Please enter a message before copying to clipboard.');
                 return;
             }
 
@@ -120,9 +120,9 @@
 
             // Use the Clipboard API to copy text
             navigator.clipboard.writeText(clipboardText).then(() => {
-                copyBtn.innerText = 'Copied';
+                copyBtn.innerText = 'Copied!';
                 setTimeout(() => {
-                    copyBtn.innerText = 'Copy';
+                    copyBtn.innerText = 'Copy to clipboard';
                 }, 1500);
             }).catch(err => {
                 showError('Could not copy to clipboard.');
