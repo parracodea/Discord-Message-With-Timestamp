@@ -55,6 +55,12 @@
         button:active {
             background-color: #005fa3;
         }
+
+        #copyError {
+            color: red;
+            margin-top: 0.5rem;
+            visibility: hidden;
+        }
     </style>
 </head>
 
@@ -71,14 +77,26 @@
 
     <button id="copyBtn">Copy</button>
 
+    <p id="copyError"> </p>
+
     <script>
         const copyBtn = document.getElementById('copyBtn');
         const messageInput = document.getElementById('message');
 
+
+        function showError(msg) {
+            copyError.style.visibility = 'visible';
+            copyError.innerText = msg;
+
+            setTimeout(() => {
+                copyError.style.visibility = 'hidden';
+            }, 1000);
+        }
+
         copyBtn.addEventListener('click', () => {
             const message = messageInput.value;
             if (!message.trim()) {
-                alert('Please enter a message before copying.');
+                showError('Please enter a message before copying.');
                 return;
             }
 
@@ -105,10 +123,10 @@
                 copyBtn.innerText = 'Copied';
                 setTimeout(() => {
                     copyBtn.innerText = 'Copy';
-                }, 1000);
+                }, 1500);
             }).catch(err => {
+                showError('Could not copy to clipboard.');
                 console.error('Failed to copy: ', err);
-                alert('Could not copy to clipboard.');
             });
         });
     </script>
