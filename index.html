@@ -29,7 +29,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Message with Timestamp Copier</title>
+    <title>Discord Message with Timestamp Tool</title>
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -114,27 +114,33 @@
             margin-right: 0.5rem;
             vertical-align: middle;
         }
+
+        code {
+            background-color: lightgray;
+            padding: 0.25rem;
+            border-radius: 0.25rem;
+        }
     </style>
 </head>
 
 <body>
     <label for="message">Enter your message:</label>
     <textarea id="message" placeholder="Type your message here..."></textarea>
-    <p class="hint">Use "%t" as a placeholder for the Discord timestamp.</p>
+    <p class="hint">Use <code>%t</code> as a placeholder for the Discord timestamp.</p>
 
     <label id="silentLabel">
         <input type="checkbox" id="silentCheckbox" checked />
-        Use @silent - disables Discord notifications
+        Use @silent: suppress Discord notifications
     </label>
 
     <fieldset class="durations">
-        <legend>Select duration:</legend>
+        <legend>Select event duration:</legend>
         <label><input type="radio" name="duration" value="60" /> 60 seconds</label>
         <label><input type="radio" name="duration" value="90" checked /> 90 seconds</label>
         <label><input type="radio" name="duration" value="120" /> 120 seconds</label>
     </fieldset>
 
-    <button id="copyBtn">Copy to clipboard</button>
+    <button id="copyBtn">Copy to clipboard 📋</button>
 
     <p id="copyError"> </p>
 
@@ -190,9 +196,9 @@
 
             // Use the Clipboard API to copy text
             navigator.clipboard.writeText(clipboardText).then(() => {
-                copyBtn.innerText = 'Copied!';
+                copyBtn.innerText = 'Copied! 📋';
                 setTimeout(() => {
-                    copyBtn.innerText = 'Copy to clipboard';
+                    copyBtn.innerText = 'Copy to clipboard 📋';
                 }, 1500);
             }).catch(err => {
                 showError('Could not copy to clipboard.');
