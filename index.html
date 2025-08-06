@@ -61,12 +61,29 @@
             margin-top: 0.5rem;
             visibility: hidden;
         }
+
+        .hint {
+            font-size: 0.75rem;
+            color: #666666;
+            /* a medium gray */
+            /* background-color: #f0f0f0; */
+            /* very light gray background */
+            /* padding: 0.5rem 0.75rem; */
+            /* border-left: 4px solid #007bcc; */
+            /* blue left border for accent */
+            /* border-radius: 3px; */
+            /* margin: 0.75rem 0; */
+            font-style: italic;
+            /* optional: prevent user selection */
+            /* user-select: none; */
+        }
     </style>
 </head>
 
 <body>
     <label for="message">Enter your message:</label>
     <textarea id="message" placeholder="Type your message here..."></textarea>
+    <p class="hint">Use "%t" as a placeholder for the Discord timestamp.</p>
 
     <fieldset class="durations">
         <legend>Select duration:</legend>
@@ -114,9 +131,15 @@
             const nowUnix = Math.floor(Date.now() / 1000);
             const targetTimestamp = nowUnix + selectedDuration;
 
+            const discordTimestamp = `<t:${targetTimestamp}:R>`;
             // Prepare the final clipboard string
-            // message + empty line + `<t:TIMESTAMP:R>`
-            const clipboardText = `${message}\n\n<t:${targetTimestamp}:R>`;
+            var clipboardText = "";
+            if (message.includes("%t")) {
+                clipboardText = message.replace("%t", discordTimestamp);
+            } else {
+                // message + empty line + `<t:TIMESTAMP:R>`
+                clipboardText = `${message}\n\n${discordTimestamp}`;
+            }
 
             // Use the Clipboard API to copy text
             navigator.clipboard.writeText(clipboardText).then(() => {
