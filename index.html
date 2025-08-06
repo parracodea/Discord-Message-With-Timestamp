@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Message with Timestamp Copier</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 400px;
+            margin: 2rem auto;
+            padding: 1rem;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            background-color: #f9f9f9;
+        }
+
+        label {
+            display: block;
+            margin: 0.5rem 0 0.25rem 0;
+            font-weight: bold;
+        }
+
+        textarea {
+            width: 100%;
+            height: 100px;
+            padding: 0.5rem;
+            resize: vertical;
+            font-size: 1rem;
+        }
+
+        .durations {
+            margin: 1rem 0;
+        }
+
+        .durations label {
+            font-weight: normal;
+            margin-right: 1rem;
+        }
+
+        button {
+            display: block;
+            margin-top: 1rem;
+            padding: 0.5rem 1rem;
+            font-size: 1rem;
+            cursor: pointer;
+            border: none;
+            border-radius: 4px;
+            background-color: #007bcc;
+            color: white;
+        }
+
+        button:active {
+            background-color: #005fa3;
+        }
+    </style>
+</head>
+
+<body>
+    <label for="message">Enter your message:</label>
+    <textarea id="message" placeholder="Type your message here..."></textarea>
+
+    <fieldset class="durations">
+        <legend>Select duration:</legend>
+        <label><input type="radio" name="duration" value="60" checked /> 60 seconds</label>
+        <label><input type="radio" name="duration" value="90" /> 90 seconds</label>
+        <label><input type="radio" name="duration" value="120" /> 120 seconds</label>
+    </fieldset>
+
+    <button id="copyBtn">Copy</button>
+
+    <script>
+        const copyBtn = document.getElementById('copyBtn');
+        const messageInput = document.getElementById('message');
+
+        copyBtn.addEventListener('click', () => {
+            const message = messageInput.value;
+            if (!message.trim()) {
+                alert('Please enter a message before copying.');
+                return;
+            }
+
+            // Get selected duration
+            const durationRadios = document.querySelectorAll('input[name="duration"]');
+            let selectedDuration = 60; // default fallback
+            for (const radio of durationRadios) {
+                if (radio.checked) {
+                    selectedDuration = parseInt(radio.value, 10);
+                    break;
+                }
+            }
+
+            // Calculate target timestamp (in seconds)
+            const nowUnix = Math.floor(Date.now() / 1000);
+            const targetTimestamp = nowUnix + selectedDuration;
+
+            // Prepare the final clipboard string
+            // message + empty line + `<t:TIMESTAMP:R>`
+            const clipboardText = `${message}\n\n<t:${targetTimestamp}:R>`;
+
+            // Use the Clipboard API to copy text
+            navigator.clipboard.writeText(clipboardText).then(() => {
+                alert('Copied to clipboard!');
+            }).catch(err => {
+                console.error('Failed to copy: ', err);
+                alert('Could not copy to clipboard.');
+            });
+        });
+    </script>
+</body>
+
+</html>
